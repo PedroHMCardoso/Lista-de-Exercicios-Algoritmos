@@ -1,0 +1,24 @@
+# Dadas duas listas já preenchidas no código, uma com os nomes dos funcionários
+# (funcionarios = ['Ana', 'Bruno', 'Carlos', 'Diana']) e outra com seus respectivos salários
+# (salarios = [1500.0, 3200.0, 1800.0, 4500.0]).
+# Cálculos exigidos: A empresa dará um aumento. Quem ganha até R$ 2000,00 receberá
+# 15% de aumento. Quem ganha mais de R$ 2000,00 receberá 10%. Modifique os valores
+# diretamente na lista salarios aplicando a regra matemática adequada.
+# Saída: Percorra as listas atualizadas e imprima um holerite simples no formato: "Nome:
+# X - Novo Salário: R$ Y"
+
+funcionarios = ['Ana', 'Bruno', 'Carlos', 'Diana']
+salarios = [1500.0, 3200.0, 1800.0, 4500.0]
+
+for i in range(len(funcionarios)):
+    print(f"Nome: {funcionarios[i]} - Salário Atual: R$ {salarios[i]}")
+
+for i in range(len(salarios)):
+    if salarios[i] <= 2000.0:
+        salarios[i] = salarios[i] * 1.15  # Aumento de 15%
+    else:
+        salarios[i] = salarios[i] * 1.10  # Aumento de 10%
+
+print("\nHolerite atualizado:")
+for i in range(len(funcionarios)):
+    print(f"Nome: {funcionarios[i]} - Novo Salário: R$ {salarios[i]:.2f}")
